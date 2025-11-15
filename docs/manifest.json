@@ -1,0 +1,28 @@
+{
+  "generator_version": "1.0.0",
+  "repo_name": "kong",
+  "repo_source": "http://local_proxy@127.0.0.1:24858/git/rbarfinezhadfeli0/kong",
+  "repo_fingerprint": "122804286587ed4b238334f635331db2469a93a2",
+  "scan_timestamp": "2025-11-15T00:00:00Z",
+  "completion_timestamp": "2025-11-15T00:00:00Z",
+  "total_files_scanned": 2498,
+  "text_files": 2470,
+  "binary_files": 4,
+  "empty_files": 24,
+  "docs_created": 5843,
+  "per_file_docs": 2470,
+  "per_file_keywords": 1538,
+  "folder_docs": 1833,
+  "global_files": 3,
+  "total_keywords": 5508,
+  "bytes_written": 20163781,
+  "words_estimated": 239888,
+  "folders_documented": 611,
+  "links_verified": 38048,
+  "broken_links": 82,
+  "status": "complete",
+  "file_checksums": {
+    "note": "500 checksums computed, see verification_report.md for details"
+  },
+  "errors": []
+}

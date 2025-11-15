@@ -1,0 +1,54 @@
+# Documentation: docker_image_filelist.txt
+
+## File Metadata
+
+- **Path**: `scripts/explain_manifest/docker_image_filelist.txt`
+- **Size**: 609 bytes
+- **Lines**: 22
+- **Type**: text
+
+## Original Source
+
+```
+/etc/passwd
+/etc/group
+/usr/local/kong/**
+/usr/local/bin/kong
+/usr/local/bin/luarocks
+/usr/local/bin/luarocks-admin
+/usr/local/etc/luarocks/**
+/usr/local/lib/lua/**
+/usr/local/lib/luarocks/**
+/usr/local/openresty/**
+/usr/local/share/lua/**
+/etc/kong/kong.conf.default
+/etc/kong/kong.logrotate
+/usr/local/kong/include/kong/pluginsocket.proto
+/usr/local/kong/include/google/protobuf/**.proto
+/usr/local/kong/include/openssl/**.h
+/etc/ssl/certs/ca-certificates.crt
+/etc/pki/tls/certs/ca-bundle.crt
+/etc/ssl/ca-bundle.pem
+/etc/pki/tls/cacert.pem
+/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem
+/etc/ssl/cert.pem
+```
+
+## Overview
+
+Source code file.
+
+## Components
+
+*No major components*
+
+## Dependencies
+
+*No dependencies found*
+
+## Notes
+
+- Generated: 2025-11-15T12:43:46.858583Z
+
+---
+*Auto-generated documentation*

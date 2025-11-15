@@ -1,0 +1,67 @@
+# Documentation: handler.lua
+
+## File Metadata
+
+- **Path**: `spec/fixtures/custom_plugins/kong/plugins/enable-buffering-response/handler.lua`
+- **Size**: 700 bytes
+- **Lines**: 35
+- **Type**: text
+
+## Original Source
+
+```lua
+local ngx = ngx
+local kong = kong
+
+
+local EnableBuffering = {
+  PRIORITY = 1000000,
+  VERSION = "1.0",
+}
+
+
+function EnableBuffering:access()
+  kong.service.request.enable_buffering()
+end
+
+
+function EnableBuffering:response(conf)
+  if conf.phase == "response" then
+    if conf.mode == "modify-json" then
+      local body = assert(kong.service.response.get_body())
+      body.modified = true
+      return kong.response.exit(kong.service.response.get_status(), body, {
+        Modified = "yes",
+      })
+    end
+
+    if conf.mode == "md5-header" then
+      local body = kong.service.response.get_raw_body()
+      kong.response.set_header("MD5", ngx.md5(body))
+    end
+  end
+end
+
+
+return EnableBuffering
+
+```
+
+## Overview
+
+Source code file.
+
+## Components
+
+- 2 function(s)
+
+## Dependencies
+
+*No dependencies found*
+
+## Notes
+
+- Generated: 2025-11-15T12:43:56.035785Z
+
+---
+*Auto-generated documentation*

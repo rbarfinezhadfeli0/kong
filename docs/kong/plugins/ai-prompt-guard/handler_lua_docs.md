@@ -1,0 +1,43 @@
+# Documentation: handler.lua
+
+## File Metadata
+
+- **Path**: `kong/plugins/ai-prompt-guard/handler.lua`
+- **Size**: 400 bytes
+- **Lines**: 11
+- **Type**: text
+
+## Original Source
+
+```lua
+local ai_plugin_base = require("kong.llm.plugin.base")
+
+local NAME = "ai-prompt-guard"
+local PRIORITY = 771
+
+local AIPlugin = ai_plugin_base.define(NAME, PRIORITY)
+
+AIPlugin:enable(AIPlugin.register_filter(require("kong.llm.plugin.shared-filters.parse-request")))
+AIPlugin:enable(AIPlugin.register_filter(require("kong.plugins." .. NAME .. ".filters.guard-prompt")))
+
+return AIPlugin:as_kong_plugin()
+```
+
+## Overview
+
+Source code file.
+
+## Components
+
+*No major components*
+
+## Dependencies
+
+*No dependencies found*
+
+## Notes
+
+- Generated: 2025-11-15T12:43:41.984904Z
+
+---
+*Auto-generated documentation*

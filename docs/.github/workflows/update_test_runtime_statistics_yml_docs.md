@@ -1,0 +1,68 @@
+# Documentation: update-test-runtime-statistics.yml
+
+## File Metadata
+
+- **Path**: `.github/workflows/update-test-runtime-statistics.yml`
+- **Size**: 1093 bytes
+- **Lines**: 36
+- **Type**: text
+
+## Original Source
+
+```yaml
+name: Update test runtime statistics file for test scheduling
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "1 0 * * SAT"
+  # push rule below needed for testing only
+  push:
+    branches:
+      - feat/test-run-scheduler
+
+jobs:
+  process-statistics:
+    name: Download statistics from GitHub and combine them
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.PAT }}
+
+      - name: Process statistics
+        uses: Kong/gateway-test-scheduler/analyze@69f0c2a562ac44fc3650b8bfa62106b34094b5ce # v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.PAT }}
+        with:
+          workflow-name: build_and_test.yml
+          test-file-runtime-file: .ci/runtimes.json
+          artifact-name-regexp: "^test-runtime-statistics-\\d+$"
+
+      - name: Upload new runtimes file
+        uses: Kong/gh-storage/upload@b196a6b94032e56e414227c749e9f96a6afc2b91 # v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.PAT }}
+        with:
+          repo-path: Kong/gateway-action-storage/main/.ci/runtimes.json
+
+```
+
+## Overview
+
+Test file containing test cases.
+
+## Components
+
+*No major components*
+
+## Dependencies
+
+- `GitHub`
+
+## Notes
+
+- Generated: 2025-11-15T12:43:21.244503Z
+
+---
+*Auto-generated documentation*

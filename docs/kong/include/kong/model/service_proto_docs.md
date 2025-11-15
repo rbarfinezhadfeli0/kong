@@ -1,0 +1,62 @@
+# Documentation: service.proto
+
+## File Metadata
+
+- **Path**: `kong/include/kong/model/service.proto`
+- **Size**: 653 bytes
+- **Lines**: 30
+- **Type**: text
+
+## Original Source
+
+```
+syntax = "proto3";
+
+option go_package = "github.com/kong/koko/internal/gen/wrpc/kong/model;model";
+
+package kong.model;
+
+import "kong/model/certificate.proto";
+
+message Service {
+  string id = 1;
+  string name = 2;
+  int32 connect_timeout = 3;
+  int32 created_at = 4;
+  string host = 5;
+  string path = 6;
+  int32 port = 7;
+  string protocol = 8;
+  int32 read_timeout = 9;
+  int32 retries = 10;
+  int32 updated_at = 11;
+  string url = 12;
+  int32 write_timeout = 13;
+  repeated string tags = 14;
+  bool tls_verify = 15;
+  int32 tls_verify_depth = 16;
+  Certificate client_certificate = 17;
+  repeated string ca_certificates = 18;
+  bool enabled = 19;
+}
+
+```
+
+## Overview
+
+Source code file.
+
+## Components
+
+*No major components*
+
+## Dependencies
+
+*No dependencies found*
+
+## Notes
+
+- Generated: 2025-11-15T12:43:40.712373Z
+
+---
+*Auto-generated documentation*

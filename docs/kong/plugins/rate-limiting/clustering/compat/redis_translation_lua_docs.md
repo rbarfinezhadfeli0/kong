@@ -1,0 +1,56 @@
+# Documentation: redis_translation.lua
+
+## File Metadata
+
+- **Path**: `kong/plugins/rate-limiting/clustering/compat/redis_translation.lua`
+- **Size**: 859 bytes
+- **Lines**: 24
+- **Type**: text
+
+## Original Source
+
+```lua
+local function adapter(config_to_update)
+    if config_to_update.policy == "redis" then
+        config_to_update.redis_host = config_to_update.redis.host
+        config_to_update.redis_port = config_to_update.redis.port
+        config_to_update.redis_username = config_to_update.redis.username
+        config_to_update.redis_password = config_to_update.redis.password
+        config_to_update.redis_database = config_to_update.redis.database
+        config_to_update.redis_timeout = config_to_update.redis.timeout
+        config_to_update.redis_ssl = config_to_update.redis.ssl
+        config_to_update.redis_ssl_verify = config_to_update.redis.ssl_verify
+        config_to_update.redis_server_name = config_to_update.redis.server_name
+
+        config_to_update.redis = nil
+
+        return true
+    end
+
+    return false
+end
+
+return {
+    adapter = adapter
+}
+
+```
+
+## Overview
+
+Source code file.
+
+## Components
+
+- 1 function(s)
+
+## Dependencies
+
+*No dependencies found*
+
+## Notes
+
+- Generated: 2025-11-15T12:43:44.371769Z
+
+---
+*Auto-generated documentation*

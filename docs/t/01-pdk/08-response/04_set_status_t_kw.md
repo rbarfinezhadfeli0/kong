@@ -1,0 +1,28 @@
+# Keywords: 04-set_status.t
+
+Total keywords: 3
+
+
+## F
+
+### FATAL
+
+- Type: constant
+- Count: 1
+- Source: [t/01-pdk/08-response/04-set_status.t](04_set_status_t_docs.md)
+
+
+## T
+
+### TEST
+
+- Type: constant
+- Count: 1
+- Source: [t/01-pdk/08-response/04-set_status.t](04_set_status_t_docs.md)
+
+### TEST_NGINX_NXSOCK
+
+- Type: constant
+- Count: 1
+- Source: [t/01-pdk/08-response/04-set_status.t](04_set_status_t_docs.md)
+

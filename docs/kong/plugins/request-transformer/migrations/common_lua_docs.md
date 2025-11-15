@@ -1,0 +1,69 @@
+# Documentation: common.lua
+
+## File Metadata
+
+- **Path**: `kong/plugins/request-transformer/migrations/common.lua`
+- **Size**: 766 bytes
+- **Lines**: 37
+- **Type**: text
+
+## Original Source
+
+```lua
+local cycle_aware_deep_copy = require("kong.tools.table").cycle_aware_deep_copy
+
+
+local _M = {}
+
+
+function _M.rt_rename(_, _, dao)
+  local plugins, err = dao.plugins:find_all(
+                       { name = "request-transformer-advanced" })
+  if err then
+    return err
+  end
+
+  for i = 1, #plugins do
+    local plugin = plugins[i]
+    local _, err = dao.plugins:insert({
+      name = "request-transformer",
+      api_id = plugin.api_id,
+      consumer_id = plugin.consumer_id,
+      enabled = plugin.enabled,
+      config = cycle_aware_deep_copy(plugin.config),
+    })
+    if err then
+      return err
+    end
+
+    -- drop the old entry
+    local _, err = dao.plugins:delete(plugin, { quite = true })
+    if err then
+      return err
+    end
+  end
+end
+
+
+return _M
+
+```
+
+## Overview
+
+Source code file.
+
+## Components
+
+- 1 function(s)
+
+## Dependencies
+
+*No dependencies found*
+
+## Notes
+
+- Generated: 2025-11-15T12:43:44.395225Z
+
+---
+*Auto-generated documentation*
